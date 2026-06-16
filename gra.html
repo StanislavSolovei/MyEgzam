@@ -21,35 +21,35 @@
             <table>
                 <tr>
                     <td>
-                        <img src="nic.png" id="puste1" onclick="kolko1()">
+                        <img src="nic.png">
                     </td>
                     <td>
-                        <img src="nic.png" id="puste2" onclick="kolko2()">
+                        <img src="nic.png">
                     </td>
                     <td>
-                        <img src="nic.png" id="puste3" onclick="kolko3()">
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <img src="nic.png" id="puste4" onclick="kolko4()">
-                    </td>
-                    <td>
-                        <img src="nic.png" id="puste5" onclick="kolko5()">
-                    </td>
-                    <td>
-                        <img src="nic.png" id="puste6" onclick="kolko6()">
+                        <img src="nic.png">
                     </td>
                 </tr>
                 <tr>
                     <td>
-                        <img src="nic.png" id="puste7" onclick="kolko7()">
+                        <img src="nic.png">
                     </td>
                     <td>
-                        <img src="nic.png" id="puste8" onclick="kolko8()">
+                        <img src="nic.png">
                     </td>
                     <td>
-                        <img src="nic.png" id="puste9" onclick="kolko9()">
+                        <img src="nic.png">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <img src="nic.png">
+                    </td>
+                    <td>
+                        <img src="nic.png">
+                    </td>
+                    <td>
+                        <img src="nic.png">
                     </td>
                 </tr>
             </table>
@@ -67,170 +67,34 @@
 
     <script>
 
-// kolko
-        function kolko1(){
-            const prawy = document.getElementsByClassName("prawy");
-            const lewy = document.getElementsByClassName("lewy");
-            const puste1 = document.getElementById("puste1");
-            puste1.innerHTML = "<img src='o.png' id='kolko'>";
-            lewy.style.display = "none";
-            prawy.style.display = "block";
-        }
+        const prawy = document.querySelector(".prawy");
+        const lewy = document.querySelector(".lewy");
+        const center = document.querySelector(".center");
 
-        function kolko2(){
-            const prawy = document.getElementsByClassName("prawy");
-            const lewy = document.getElementsByClassName("lewy");
-            const puste2 = document.getElementById("puste2");
-            puste2.innerHTML = "<img src='o.png' id='kolko'>";
-            lewy.style.display = "none";
-            prawy.style.display = "block";
-        }
+        const x = './x.png';
+        const o = './o.png';
 
-        function kolko3(){
-            const prawy = document.getElementsByClassName("prawy");
-            const lewy = document.getElementsByClassName("lewy");
-            const puste3 = document.getElementById("puste3");
-            puste3.innerHTML = "<img src='o.png' id='kolko'>";
-            lewy.style.display = "none";
-            prawy.style.display = "block";
-        }
+        let gracz = 'o';
 
-        function kolko4(){
-            const prawy = document.getElementsByClassName("prawy");
-            const lewy = document.getElementsByClassName("lewy");
-            const puste4 = document.getElementById("puste4");
-            puste4.innerHTML = "<img src='o.png' id='kolko'>";
-            lewy.style.display = "none";
-            prawy.style.display = "block";
-        }
+        center.addEventListener('click', (e) => {
+            console.log(e.target);
+            const img = e.target;
 
-        function kolko5(){
-            const prawy = document.getElementsByClassName("prawy");
-            const lewy = document.getElementsByClassName("lewy");
-            const puste5 = document.getElementById("puste5");
-            puste5.innerHTML = "<img src='o.png' id='kolko'>";
-            lewy.style.display = "none";
-            prawy.style.display = "block";
-        }
+            if (gracz === 'o' && img.id !== "clickted"){
+                gracz = 'x';
+                img.src = o;
+                prawy.style.visibility = "visible";
+                lewy.style.visibility = "hidden";
+            } else if (gracz === 'x' && img.id !== "clickted"){
+                gracz = 'o';
+                img.src = x;
+                lewy.style.visibility = "visible";
+                prawy.style.visibility = "hidden";
+            }
 
-        function kolko6(){
-            const prawy = document.getElementsByClassName("prawy");
-            const lewy = document.getElementsByClassName("lewy");
-            const puste6 = document.getElementById("puste6");
-            puste6.innerHTML = "<img src='o.png' id='kolko'>";
-            lewy.style.display = "none";
-            prawy.style.display = "block";
-        }
+            img.id = "clickted";
+        });
 
-        function kolko7(){
-            const prawy = document.getElementsByClassName("prawy");
-            const lewy = document.getElementsByClassName("lewy");
-            const puste7 = document.getElementById("puste7");
-            puste7.innerHTML = "<img src='o.png' id='kolko'>";
-            lewy.style.display = "none";
-            prawy.style.display = "block";
-        }
-
-        function kolko8(){
-            const prawy = document.getElementsByClassName("prawy");
-            const lewy = document.getElementsByClassName("lewy");
-            const puste8 = document.getElementById("puste8");
-            puste8.innerHTML = "<img src='o.png' id='kolko'>";
-            lewy.style.display = "none";
-            prawy.style.display = "block";
-        }
-
-        function kolko9(){
-            const prawy = document.getElementsByClassName("prawy");
-            const lewy = document.getElementsByClassName("lewy");
-            const puste9 = document.getElementById("puste9");
-            puste9.innerHTML = "<img src='o.png' id='kolko'>";
-            lewy.style.display = "none";
-            prawy.style.display = "block";
-        }
-
-// krzyzyk
-
-        function krzyzyk1(){
-            const prawy = document.getElementsByClassName("prawy");
-            const lewy = document.getElementsByClassName("lewy");
-            const puste1 = document.getElementById("puste1");
-            puste1.innerHTML = "<img src='x.png' id='krzyzyk'>";
-            lewy.style.display = "block";
-            prawy.style.display = "none";
-        }
-
-        function krzyzyk2(){
-            const prawy = document.getElementsByClassName("prawy");
-            const lewy = document.getElementsByClassName("lewy");
-            const puste2 = document.getElementById("puste2");
-            puste2.innerHTML = "<img src='x.png' id='krzyzyk'>";
-            lewy.style.display = "block";
-            prawy.style.display = "none";
-        }
-
-        function krzyzyk3(){
-            const prawy = document.getElementsByClassName("prawy");
-            const lewy = document.getElementsByClassName("lewy");
-            const puste3 = document.getElementById("puste3");
-            puste3.innerHTML = "<img src='x.png' id='krzyzyk'>";
-            lewy.style.display = "block";
-            prawy.style.display = "none";
-        }
-
-        function krzyzyk4(){
-            const prawy = document.getElementsByClassName("prawy");
-            const lewy = document.getElementsByClassName("lewy");
-            const puste4 = document.getElementById("puste4");
-            puste4.innerHTML = "<img src='x.png' id='krzyzyk'>";
-            lewy.style.display = "block";
-            prawy.style.display = "none";
-        }
-
-        function krzyzyk5(){
-            const prawy = document.getElementsByClassName("prawy");
-            const lewy = document.getElementsByClassName("lewy");
-            const puste5 = document.getElementById("puste5");
-            puste5.innerHTML = "<img src='x.png' id='krzyzyk'>";
-            lewy.style.display = "block";
-            prawy.style.display = "none";
-        }
-
-        function krzyzyk6(){
-            const prawy = document.getElementsByClassName("prawy");
-            const lewy = document.getElementsByClassName("lewy");
-            const puste6 = document.getElementById("puste6");
-            puste6.innerHTML = "<img src='x.png' id='krzyzyk'>";
-            lewy.style.display = "block";
-            prawy.style.display = "none";
-        }
-
-        function krzyzyk7(){
-            const prawy = document.getElementsByClassName("prawy");
-            const lewy = document.getElementsByClassName("lewy");
-            const puste7 = document.getElementById("puste7");
-            puste7.innerHTML = "<img src='x.png' id='krzyzyk'>";
-            lewy.style.display = "block";
-            prawy.style.display = "none";
-        }
-
-        function krzyzyk8(){
-            const prawy = document.getElementsByClassName("prawy");
-            const lewy = document.getElementsByClassName("lewy");
-            const puste8 = document.getElementById("puste8");
-            puste8.innerHTML = "<img src='x.png' id='krzyzyk'>";
-            lewy.style.display = "block";
-            prawy.style.display = "none";
-        }
-
-        function krzyzyk9(){
-            const prawy = document.getElementsByClassName("prawy");
-            const lewy = document.getElementsByClassName("lewy");
-            const puste9 = document.getElementById("puste9");
-            puste9.innerHTML = "<img src='x.png' id='krzyzyk'>";
-            lewy.style.display = "block";
-            prawy.style.display = "none";
-        }
     </script>
 </body>
 </html>
